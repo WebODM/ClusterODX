@@ -546,6 +546,13 @@ module.exports = {
                             const assetsMatch = action.match(/^download\/(.+)$/);
                             if (assetsMatch && assetsMatch[1]){
                                 let assetPath = assetsMatch[1];
+                                
+                                // Path traversal check
+                                if (assetPath.indexOf('..') !== -1){
+                                    res.writeHead(400);
+                                    res.end();
+                                    return;
+                                }
 
                                 // Special case for orthophoto.tif
                                 if (assetPath === 'orthophoto.tif') assetPath = 'odm_orthophoto/odm_orthophoto.tif';
