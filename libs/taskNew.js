@@ -517,6 +517,9 @@ module.exports = {
                 }
                 utils.rmdir(tmpPath);
                 eventEmitter.emit('close');
+
+                // The machine has no task, so nothing else would remove it
+                if (autoscale && node && node.isAutoSpawned()) netutils.removeAndCleanupNode(node, asrProvider.get());
             };
 
             const doUpload = async () => {
