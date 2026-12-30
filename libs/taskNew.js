@@ -590,6 +590,7 @@ module.exports = {
                 utils.rmdir(tmpPath);
             }catch(e){
                 handleError(e);
+                if (autoscale) netutils.removeAndCleanupNode(node, asrProvider.get());
             }
         }else{
             throw new Error("No nodes available");
